@@ -15,8 +15,8 @@ Feature: User Login as Admin on Ndosi practice page
     And I click approval tab to view pending user registrations
     And I search pending user by name <name>
     And I click approve button to approve the user registration
-    Then I should see a confirmation message containing "User approved successfully."
+    Then I should see a confirmation message containing approval message "User approved successfully."
 
     Examples:
       | email      | password     |name|
-      | admin@gmail.com | @12345678|WUWWBY atbOuJ|
+      | admin@gmail.com | @12345678|qcITUT lTOWCV|

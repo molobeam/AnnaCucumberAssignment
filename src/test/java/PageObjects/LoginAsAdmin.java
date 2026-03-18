@@ -27,8 +27,16 @@ public class LoginAsAdmin {
     WebElement welcomeMessage;
     @FindBy(xpath = "//*[@id=\"app-root\"]/nav/div[1]/div[3]/div/button/span[2]")
     WebElement adminButton;
-    @FindBy(xpath = "//a[text()='Admin Panel']")
+    @FindBy(xpath = "//div[contains(@class,'nav-dropdown')]//*[contains(text(),'Admin Panel')]")
     WebElement adminPanelLink;
+    @FindBy(xpath = "//*[@id=\"app-root\"]/div/div[2]/nav/button[3]")
+    WebElement approvalTabButton;
+    @FindBy(xpath="//*[@id=\"app-root\"]/div/div[3]/div/div[2]/div/div/input")
+    WebElement searchUserEmailField;
+    @FindBy(xpath = "//*[@id=\"app-root\"]/div/div[3]/div/div[3]/table/tbody/tr/td[6]/button[1]")
+    WebElement approveButtonUser;
+    @FindBy (xpath = "//*[@id=\"app-root\"]/div/div[3]/div/div[2]")
+    WebElement verifyApprovalSuccessMessage;
 
     public LoginAsAdmin(WebDriver driver) {
         this.driver = driver;
@@ -55,6 +63,26 @@ public class LoginAsAdmin {
     public void clickAdminButton() {
         wait.until(ExpectedConditions.visibilityOf(adminButton));
         adminButton.click();
+        //adminPanelLink.click();
+    }
+    public void clickAdminPanelLink() {
+        //wait.until(ExpectedConditions.visibilityOf(adminPanelLink));
         adminPanelLink.click();
+    }
+    public void clickApprovalTab() {
+        //wait.until(ExpectedConditions.visibilityOf(approvalTabButton));
+        approvalTabButton.click();
+    }
+    public void searchUserByEmail(String email) {
+        wait.until(ExpectedConditions.visibilityOf(searchUserEmailField));
+        searchUserEmailField.sendKeys(email);
+    }
+    public void clickApproveButton() {
+        approveButtonUser.click();
+    }
+
+    public String getVerifyApprovalSuccessMessage() {
+        wait.until(ExpectedConditions.visibilityOf(verifyApprovalSuccessMessage));
+        return verifyApprovalSuccessMessage.getText();
     }
 }

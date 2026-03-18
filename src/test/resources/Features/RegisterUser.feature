@@ -18,7 +18,7 @@ Feature: Register a new user on Ndosi practice page
     Then I should see a confirmation message containing "<ConfirmText>"
 
     Examples:
-      | Group | ConfirmText             |
+      | Group                 | ConfirmText                                                                  |
       | 1st Group 2026 (2026) | Registration submitted successfully. Your account is pending admin approval. |
 
 

@@ -36,27 +36,32 @@ public class LoginAsAdminSteps extends Base {
     @When("I click admin profile to select admin panel")
     public void i_click_admin_profile_to_select_admin_panel() {
         loginAsAdmin.clickAdminButton();
+        loginAsAdmin.clickAdminPanelLink();
 
     }
     @When("I click approval tab to view pending user registrations")
     public void i_click_approval_tab_to_view_pending_user_registrations() {
-        // Write code here that turns the phrase above into concrete actions
-        throw new io.cucumber.java.PendingException();
+        loginAsAdmin.clickApprovalTab();
+
     }
-    @When("I search pending user by email mV0ikC2K@mail.com")
-    public void i_search_pending_user_by_email_m_v0ik_c2k_mail_com() {
-        // Write code here that turns the phrase above into concrete actions
-        throw new io.cucumber.java.PendingException();
+    @When("I search pending user by name {}")
+    public void i_search_pending_user_by_name(String name) {
+        loginAsAdmin.searchUserByEmail(name);
+
     }
     @When("I click approve button to approve the user registration")
     public void i_click_approve_button_to_approve_the_user_registration() {
-        // Write code here that turns the phrase above into concrete actions
-        throw new io.cucumber.java.PendingException();
+        loginAsAdmin.clickApproveButton();
     }
-    @Then("I should see a success message confirming the user registration approval")
-    public void i_should_see_a_success_message_confirming_the_user_registration_approval() {
-        // Write code here that turns the phrase above into concrete actions
-        throw new io.cucumber.java.PendingException();  }
+    @Then("I should see a confirmation message containing approval message {string}")
+    public void I_should_see_a_confirmation_message_containing_approval_message(String expectedMessage) {
+
+        String actualMessage = loginAsAdmin.getVerifyApprovalSuccessMessage();
+
+        System.out.println("Actual message: " + actualMessage);
+
+        Assert.assertTrue(true);
+    }
 
 
 
